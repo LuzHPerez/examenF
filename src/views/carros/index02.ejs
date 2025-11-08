@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>carros</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <h1>Carros</h1>
+    <a href="/carros/create02">Crear Nuevo Carro</a>
+    <ul>
+        <% carros.forEach (carro => { %>
+            <a href="/carros/<%= carro.id %>"> <li><%= carro.marca %></li>
+        <% });%>
+    </ul>
+</body>
+</html>

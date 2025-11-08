@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos de Cliente</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <a href="/clientes/create">Crear Cliente</a>
+    <h1>Lista de clientes</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID Cliente</th>
+                <th>Teléfono</th>
+                <th>Dirección</th>
+                <th>NIT</th>
+                <th>Precio</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% clientes.forEach (cliente => { %>
+                <tr>
+                    <td><%= cliente.ID_CLIENTE %></td>
+                    <td><%= cliente.TELEFONO %></td>
+                    <td><%= cliente.DIRECCION %></td>
+                    <td><%= cliente.NIT %></td>
+                    <td><%= cliente.PRECIO %></td>
+                    <td><a href="/clientes/<%= cliente.ID_CLIENTE %>">Ver</a></td>
+                    <td><a href="/clientes/<%= cliente.ID_CLIENTE %>/edit">Editar</a></td>
+                    <form action="/clientes/<%= cliente.ID_CLIENTE %>?_method=DELETE" method="POST">
+                    <td><button type="submit" onclick="return confirm('Seguro que deseas eliminar?')">Eliminar</button></td>
+                </form>
+                </tr>
+            <% });%>
+        </tbody>
+    </table>
+</body>
+</html>
